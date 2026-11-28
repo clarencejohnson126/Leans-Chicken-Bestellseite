@@ -49,7 +49,13 @@ export function resolveSlot(id: string): Slot | null {
   return window ? buildSlot(date, window) : null;
 }
 
+/** Ist der Tag ein regulärer Liefertag, an dem ausnahmsweise nicht geliefert wird? */
+export function isClosedDate(date: string) {
+  return schedule.closedDates.includes(date);
+}
+
 export function isSlotOpen(slot: Slot, now: Date) {
+  if (isClosedDate(slot.date)) return false;
   return now.getTime() < slot.cutoffAt.getTime() + 60_000;
 }
 

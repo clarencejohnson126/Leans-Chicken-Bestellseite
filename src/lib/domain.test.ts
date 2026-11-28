@@ -182,3 +182,14 @@ describe("WhatsApp-Bestellvorlage", () => {
     expect(text).not.toMatch(/\p{Extended_Pictographic}/u);
   });
 });
+
+describe("geschlossene Tage", () => {
+  it("graut einen gesperrten Liefertag aus und nimmt keine Bestellungen an", () => {
+    const now = new Date("2026-11-28T10:00:00Z");
+    const monday = listDeliveryDays(now).find((d) => d.date === "2026-11-30");
+    expect(monday).toBeDefined();
+    expect(monday!.slots.every((s) => !s.open && !s.available)).toBe(true);
+    expect(isSlotOpen(resolveSlot("2026-11-30_12:00")!, now)).toBe(false);
+    expect(isSlotOpen(resolveSlot("2026-12-02_12:00")!, now)).toBe(true);
+  });
+});
