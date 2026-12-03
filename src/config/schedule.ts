@@ -24,7 +24,7 @@ export const schedule = {
   // Letzter Liefertag des Testlaufs. Danach ist nichts mehr buchbar, die Bestellseite meldet das Ende.
   lastDeliveryDate: "2026-12-17",
   // Einzelne Liefertage ohne Lieferung (z. B. Betreiber nicht da). Der Tag bleibt sichtbar, ist aber ausgegraut.
-  closedDates: ["2026-11-30"] as readonly string[],
+  closedDates: ["2026-11-30", "2026-12-03"] as readonly string[],
   // Wie viele Kalendertage im Voraus bestellt werden kann.
   daysAhead: 7,
   // Unbezahlte Bestellungen halten Kapazität so lange. Stripe-Sessions laufen technisch mindestens
